@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PASSAGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Inter:wght@300;400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+    /* Color */
+    --ink: #141414;
+    --bone: #F2EEE8;
+    --paper: #EAE3D5;
+    --kelp: #2D3A2E;
+    --rust: #6B3A2A;
+    --muted: #6B6356;
+    --line: rgba(20,20,20,0.12);
+    --line-dk: rgba(20,20,20,0.32);
+
+    /* Type stack */
+    --f-display: 'Fraunces', 'Times New Roman', serif;
+    --f-body: 'Inter', -apple-system, sans-serif;
+    --f-mono: 'JetBrains Mono', monospace;
+
+    /* Modular type scale (1.25 — Major Third) */
+    --t-mega: clamp(72px, 11.5vw, 168px);     /* Hero */
+    --t-h1:   clamp(44px, 5.6vw, 88px);       /* Section heads, Feature H */
+    --t-h2:   clamp(32px, 4vw, 60px);         /* Quote */
+    --t-h3:   24px;                            /* Plate title */
+    --t-h4:   18px;                            /* Tariff name */
+    --t-body: 15px;
+    --t-small: 13px;
+    --t-mono: 10.5px;
+
+    /* Spacing scale (8px base) */
+    --s-2: 16px;
+    --s-3: 24px;
+    --s-4: 32px;
+    --s-5: 48px;
+    --s-6: 64px;
+    --s-7: 96px;
+    --s-8: 128px;
+    --s-9: 160px;
+
+    /* Lines & weights */
+    --lh-tight: 0.95;
+    --lh-snug: 1.15;
+    --lh-body: 1.6;
+    --tk-mono: 0.22em;
+    --tk-display: -0.022em;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--f-body);
+    background: var(--bone);
+    color: var(--ink);
+    font-weight: 300;
+    font-size: var(--t-body);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+::selection { background: var(--ink); color: var(--bone); }
+
+/* ─── Type primitives ─── */
+.mono {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.italic { font-style: italic; font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 1; }
+
+/* ─── Masthead ─── */
+.masthead {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: var(--s-3) var(--s-5);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: rgba(242,238,232,0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+}
+.m-logo {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+}
+.m-nav { display: flex; justify-content: flex-end; gap: 32px; }
+.m-nav a {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    padding-bottom: 4px;
+    position: relative;
+}
+.m-nav a::after {
+    content: '';
+    position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: var(--ink);
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.m-nav a:hover::after { width: 100%; }
+
+/* ─── Hero ─── */
+.hero {
+    height: 100vh;
+    min-height: 720px;
+    padding: 140px var(--s-5) var(--s-6);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--s-5);
+}
+.hero-tag {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+}
+.hero-tag::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--muted);
+}
+.hero-h {
+    align-self: center;
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: var(--t-mega);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tk-display);
+    font-variation-settings: "opsz" 144, "SOFT" 40;
+}
+.hero-h em {
+    font-style: italic;
+    color: var(--kelp);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.hero-foot {
+    border-top: 1px solid var(--line);
+    padding-top: var(--s-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+.hero-cta {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+    transition: letter-spacing 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-cta:hover { letter-spacing: 0.3em; }
+.hero-cap {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-small);
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.4;
+    font-variation-settings: "opsz" 36;
+}
+
+/* ─── Quote band ─── */
+.quote {
+    padding: var(--s-9) var(--s-5);
+    text-align: center;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+}
+.quote p {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: var(--t-h2);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    max-width: 1100px;
+    margin: 0 auto;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+}
+.quote p em { color: var(--kelp); }
+.quote-attr {
+    margin-top: var(--s-6);
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ─── Section heads (consistent) ─── */
+.sec-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: var(--s-4) 0;
+    border-top: 1px solid var(--ink);
+    margin-bottom: var(--s-7);
+    gap: var(--s-5);
+}
+.sec-label {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; gap: 14px;
+}
+.sec-label em {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--rust);
+}
+.sec-head h2 {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: var(--t-h1);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tk-display);
+    text-align: right;
+    font-variation-settings: "opsz" 144, "SOFT" 40;
+}
+.sec-head h2 em {
+    font-style: italic;
+    color: var(--kelp);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+
+/* ─── The Index — 4 plates as documents ─── */
+.index-wrap { padding: var(--s-9) var(--s-5); }
+.plates {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-2);
+}
+.plate {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    aspect-ratio: 4/5;
+    padding: var(--s-5);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--s-3);
+    transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), background 0.6s ease;
+    position: relative;
+}
+.plate:hover { transform: translateY(-4px); background: #E2DBCA; }
+.plate-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: var(--s-2);
+    border-bottom: 1px solid var(--line-dk);
+}
+.plate-head .num {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--rust);
+    font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 1;
+}
+.plate-head .id {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.plate-foot {
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--line-dk);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.plate-name {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: var(--t-h3);
+    color: var(--ink);
+    font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 1;
+}
+
+/* ── Plate 01: Nutrition Label ── */
+.doc-label {
+    font-family: var(--f-body);
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.doc-label .h {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    font-variation-settings: "opsz" 36;
+}
+.doc-label .sub { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.doc-label .row { display: flex; justify-content: space-between; padding: 3px 0; }
+.doc-label .row.b { font-weight: 400; }
+.doc-label .rule-bold { border-top: 4px solid var(--ink); margin: 6px 0; }
+.doc-label .rule { border-top: 1px solid var(--line-dk); margin: 4px 0; }
+.doc-label .allergen {
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    color: var(--rust);
+}
+
+/* ── Plate 02: Ingredient Audit ── */
+.doc-audit {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+.doc-audit .row { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; }
+.doc-audit .row .name { color: var(--ink); }
+.doc-audit .row .tag { font-size: 9px; color: var(--muted); }
+.doc-audit .ok { color: var(--kelp); font-family: var(--f-display); font-weight: 700; }
+.doc-audit .bad { color: var(--rust); font-family: var(--f-display); font-weight: 700; }
+.doc-audit .warn { color: #8A6A1F; font-family: var(--f-display); font-weight: 700; }
+.doc-audit .row.bad-row .name { text-decoration: line-through; color: var(--muted); }
+
+/* ── Plate 03: Customs Sheet ── */
+.doc-customs {
+    font-family: var(--f-display);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    font-variation-settings: "opsz" 36;
+}
+.doc-customs .route { font-style: italic; font-size: 17px; line-height: 1.2; font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 1; }
+.doc-customs .hs { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.doc-customs .rule { border-top: 1px solid var(--line-dk); margin: 4px 0; }
+.doc-customs .row { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; }
+.doc-customs .row .lbl { text-transform: uppercase; color: var(--muted); font-size: 9.5px; letter-spacing: 0.2em; }
+.doc-customs .row .val { font-weight: 400; }
+.doc-customs .row .val.hl { color: var(--kelp); font-family: var(--f-display); font-style: italic; font-size: 16px; font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1; }
+.doc-customs .saved {
+    margin-top: 8px;
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--rust);
+    font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1;
+}
+
+/* ── Plate 04: Certification Seal ── */
+.doc-cert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+.cert-circle {
+    width: 130px;
+    height: 130px;
+    border: 1px solid var(--line-dk);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    background: rgba(255,255,255,0.3);
+}
+.cert-circle::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed var(--line-dk);
+    border-radius: 50%;
+}
+.cert-rosette {
+    font-size: 22px;
+    color: var(--rust);
+    line-height: 1;
+}
+.cert-name {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--kelp);
+    font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 1;
+}
+.cert-issuer {
+    font-family: var(--f-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.cert-no {
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ─── Feature: Manifest document ─── */
+.feature {
+    background: var(--ink);
+    color: var(--bone);
+    padding: var(--s-9) var(--s-5);
+}
+.feature .sec-head { border-color: rgba(242,238,232,0.32); }
+.feature .sec-label { color: var(--paper); }
+.feature .sec-label em { color: var(--paper); }
+.feature .sec-head h2 { color: var(--bone); }
+.feature .sec-head h2 em { color: var(--paper); }
+
+.manifest-spread {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: var(--s-2);
+    align-items: stretch;
+    min-height: 70vh;
+}
+
+.manifest {
+    background: var(--bone);
+    color: var(--ink);
+    padding: var(--s-6) var(--s-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    font-family: var(--f-mono);
+    font-size: 11px;
+    line-height: 1.6;
+}
+.manifest .stamp {
+    align-self: flex-end;
+    border: 1.5px solid var(--rust);
+    color: var(--rust);
+    padding: 6px 12px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    margin-bottom: var(--s-2);
+}
+.manifest h3 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+    margin-bottom: 4px;
+    font-variation-settings: "opsz" 60;
+}
+.manifest .no {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: var(--s-3);
+}
+.manifest-rule { border-top: 2px solid var(--ink); margin: var(--s-3) 0; }
+.manifest-rule.thin { border-top: 1px solid var(--line-dk); margin: var(--s-2) 0; }
+.manifest-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: var(--s-3);
+    padding: 6px 0;
+}
+.manifest-row .lbl {
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 2px;
+}
+.manifest-row .val {
+    font-family: var(--f-display);
+    font-size: 15px;
+    line-height: 1.4;
+    font-variation-settings: "opsz" 36;
+}
+.manifest-row .val em { font-style: italic; color: var(--kelp); }
+
+.feature-text {
+    padding: var(--s-7) var(--s-6);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--s-5);
+}
+.feature-h {
+    align-self: center;
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: var(--t-h1);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tk-display);
+    font-variation-settings: "opsz" 144, "SOFT" 40;
+}
+.feature-h em {
+    font-style: italic;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.feature-foot {
+    border-top: 1px solid rgba(242,238,232,0.32);
+    padding-top: var(--s-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.feature-foot a {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--bone);
+    border-bottom: 1px solid var(--bone);
+    padding-bottom: 4px;
+    transition: letter-spacing 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.feature-foot a:hover { letter-spacing: 0.3em; }
+.feature-foot span {
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-small);
+    color: var(--paper);
+    font-variation-settings: "opsz" 36;
+}
+
+/* ─── Tariff ─── */
+.tariff { padding: var(--s-9) var(--s-5); }
+.tariff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+}
+.t-card {
+    padding: var(--s-6) var(--s-5);
+    background: var(--bone);
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+}
+.t-card.feat { background: var(--ink); color: var(--bone); }
+.t-tier {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.t-card.feat .t-tier { color: var(--paper); }
+.t-name {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.012em;
+    font-variation-settings: "opsz" 60, "SOFT" 100, "WONK" 1;
+}
+.t-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--f-display);
+    font-variation-settings: "opsz" 60;
+}
+.t-price-amt { font-size: 44px; font-weight: 300; line-height: 1; letter-spacing: -0.022em; }
+.t-price-per { font-size: var(--t-small); color: var(--muted); font-style: italic; }
+.t-card.feat .t-price-per { color: var(--paper); }
+.t-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+.t-card.feat .t-list { border-color: rgba(242,238,232,0.18); }
+.t-list li { padding-left: 20px; position: relative; }
+.t-list li::before { content: '—'; position: absolute; left: 0; color: var(--rust); font-family: var(--f-display); }
+.t-cta {
+    margin-top: var(--s-2);
+    padding: 14px 0;
+    text-align: center;
+    border: 1px solid var(--ink);
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.t-cta:hover { background: var(--ink); color: var(--bone); }
+.t-card.feat .t-cta { border-color: var(--bone); color: var(--bone); }
+.t-card.feat .t-cta:hover { background: var(--bone); color: var(--ink); }
+
+/* ─── Colophon ─── */
+.colophon {
+    padding: var(--s-7) var(--s-5) var(--s-6);
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+}
+.col-grid {
+    display: grid;
+    grid-template-columns: 2.4fr 1fr 1fr 1fr;
+    gap: var(--s-6);
+    margin-bottom: var(--s-7);
+}
+.col-mark {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(64px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: var(--tk-display);
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+}
+.col-mark em {
+    font-style: italic;
+    color: var(--kelp);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.col-tag {
+    margin-top: var(--s-2);
+    font-family: var(--f-display);
+    font-style: italic;
+    font-size: var(--t-small);
+    color: var(--muted);
+    max-width: 380px;
+    line-height: 1.5;
+    font-variation-settings: "opsz" 36;
+}
+.col-grid h4 {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    font-weight: 400;
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: var(--s-3);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+.col-grid ul { list-style: none; }
+.col-grid li { margin-bottom: 8px; font-size: 13.5px; }
+.col-grid a { color: var(--ink); text-decoration: none; transition: color 0.3s; }
+.col-grid a:hover { color: var(--kelp); }
+.col-bottom {
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: var(--tk-mono);
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ─── Reveal ─── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+    .plates, .tariff-grid { grid-template-columns: 1fr; }
+    .manifest-spread { grid-template-columns: 1fr; }
+    .feature-text { padding: var(--s-6) var(--s-5); }
+    .col-grid { grid-template-columns: 1fr 1fr; }
+    .sec-head { grid-template-columns: 1fr; gap: var(--s-3); }
+    .sec-head h2 { text-align: left; }
+}
+@media (max-width: 640px) {
+    .masthead { padding: 18px 24px; }
+    .m-nav { gap: 16px; }
+    .hero { padding: 110px 24px 40px; min-height: 680px; }
+    .index-wrap, .tariff, .feature, .colophon { padding-left: 24px; padding-right: 24px; }
+    .quote { padding: 96px 24px; }
+    .col-grid { grid-template-columns: 1fr; gap: 32px; }
+    .plate { aspect-ratio: 4/4.5; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+    <div class="mono">Vol. I · MMXXVI</div>
+    <div class="m-logo">PASSAGE</div>
+    <nav class="m-nav">
+        <a href="#index">Index</a>
+        <a href="#feature">Feature</a>
+        <a href="#tariff">Tariff</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-tag">Issue No. 01 · Spring MMXXVI</div>
+    <h1 class="hero-h">From <em>Seoul</em>,<br>to every <em>shelf</em>.</h1>
+    <div class="hero-foot">
+        <a href="#index" class="hero-cta">Begin →</a>
+        <div class="hero-cap"><em>A regulatory atlas</em><br>for Korean cuisine.</div>
+    </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+    <p class="reveal">A label is the first sentence<br>a stranger reads about your <em>food</em>.</p>
+    <div class="quote-attr reveal">— The Editors</div>
+</section>
+
+<!-- THE INDEX — 4 plates as artifacts of the trade -->
+<section id="index" class="index-wrap">
+    <div class="sec-head">
+        <div class="sec-label"><em>i.</em><span>The Index</span></div>
+        <h2>Four <em>passages</em>,<br>kept daily.</h2>
+    </div>
+
+    <div class="plates">
+
+        <!-- 01 LABEL -->
+        <article class="plate reveal">
+            <div class="plate-head">
+                <div class="num">01</div>
+                <div class="id">Plate · Label</div>
+            </div>
+            <div class="doc-label">
+                <div class="h">Nutrition Facts</div>
+                <div class="sub">Per 30 g · 10 servings</div>
+                <div class="rule-bold"></div>
+                <div class="row b"><span>Calories</span><span>90</span></div>
+                <div class="rule"></div>
+                <div class="row"><span>Total Fat</span><span>0.5 g</span></div>
+                <div class="row"><span>Sodium</span><span>240 mg</span></div>
+                <div class="row"><span>Carbohydrate</span><span>20 g</span></div>
+                <div class="row"><span>Protein</span><span>2 g</span></div>
+                <div class="rule-bold"></div>
+                <div class="allergen">Contains · Soybean · Wheat</div>
+            </div>
+            <div class="plate-foot">
+                <span class="plate-name italic">Label.</span>
+                <span>FDA · EU · JAS</span>
+            </div>
+        </article>
+
+        <!-- 02 AUDIT -->
+        <article class="plate reveal">
+            <div class="plate-head">
+                <div class="num">02</div>
+                <div class="id">Plate · Audit</div>
+            </div>
+            <div class="doc-audit">
+                <div class="row"><span class="ok">✓</span><span class="name">Sodium chloride</span><span class="tag">All</span></div>
+                <div class="row"><span class="ok">✓</span><span class="name">Glucose syrup</span><span class="tag">All</span></div>
+                <div class="row bad-row"><span class="bad">✗</span><span class="name">Titanium dioxide</span><span class="tag">EU · banned</span></div>
+                <div class="row"><span class="ok">✓</span><span class="name">Yeast extract</span><span class="tag">All</span></div>
+                <div class="row"><span class="warn">!</span><span class="name">Carmine (E120)</span><span class="tag">Halal · review</span></div>
+                <div class="row"><span class="ok">✓</span><span class="name">Citric acid</span><span class="tag">All</span></div>
+                <div class="row"><span class="ok">✓</span><span class="name">Capsicum extract</span><span class="tag">All</span></div>
+                <div class="row bad-row"><span class="bad">✗</span><span class="name">Potassium bromate</span><span class="tag">USA · banned</span></div>
+            </div>
+            <div class="plate-foot">
+                <span class="plate-name italic">Audit.</span>
+                <span>Live · daily revisions</span>
+            </div>
+        </article>
+
+        <!-- 03 CUSTOMS -->
+        <article class="plate reveal">
+            <div class="plate-head">
+                <div class="num">03</div>
+                <div class="id">Plate · Customs</div>
+            </div>
+            <div class="doc-customs">
+                <div class="route">Seoul → Hồ Chí Minh</div>
+                <div class="hs">HS · 2103.90.20</div>
+                <div class="rule"></div>
+                <div class="row"><span class="lbl">MFN rate</span><span class="val">22%</span></div>
+                <div class="row"><span class="lbl">KVFTA rate</span><span class="val hl">0%</span></div>
+                <div class="rule"></div>
+                <div class="row"><span class="lbl">Origin</span><span class="val">Cheonan, KR</span></div>
+                <div class="row"><span class="lbl">Net weight</span><span class="val">480 kg</span></div>
+                <div class="saved">— 22 points, kept.</div>
+            </div>
+            <div class="plate-foot">
+                <span class="plate-name italic">Customs.</span>
+                <span>HS · FTA</span>
+            </div>
+        </article>
+
+        <!-- 04 CERTIFY -->
+        <article class="plate reveal">
+            <div class="plate-head">
+                <div class="num">04</div>
+                <div class="id">Plate · Certify</div>
+            </div>
+            <div class="doc-cert">
+                <div class="cert-circle">
+                    <div class="cert-rosette">⊛</div>
+                    <div class="cert-name">Halal</div>
+                    <div class="cert-issuer">JAKIM · MY</div>
+                </div>
+                <div class="cert-no">Cert. No. 2026 / 0421</div>
+                <div class="cert-no" style="color: var(--ink); font-style: italic; font-family: var(--f-display); font-size: 13px; letter-spacing: 0; text-transform: none; font-variation-settings: 'opsz' 36, 'SOFT' 100, 'WONK' 1;">Charted, attended, kept.</div>
+            </div>
+            <div class="plate-foot">
+                <span class="plate-name italic">Certify.</span>
+                <span>Halal · Kosher · Organic</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- FEATURE — Manifest document -->
+<section id="feature" class="feature">
+    <div class="sec-head">
+        <div class="sec-label"><em>ii.</em><span>Feature</span></div>
+        <h2>One <em>manifest</em>,<br>kept in trust.</h2>
+    </div>
+
+    <div class="manifest-spread">
+
+        <!-- The artifact: a customs manifest -->
+        <div class="manifest reveal">
+            <div class="stamp">Cleared</div>
+            <h3>Manifest</h3>
+            <div class="no">No. 0421 · 21 IV MMXXVI</div>
+
+            <div class="manifest-rule"></div>
+
+            <div class="manifest-row"><span class="lbl">Origin</span><span class="val">Cheonan, <em>Korea</em></span></div>
+            <div class="manifest-row"><span class="lbl">Destination</span><span class="val">Lyon, <em>France</em></span></div>
+            <div class="manifest-row"><span class="lbl">Product</span><span class="val">Fermented chili paste · <em>gochujang</em></span></div>
+            <div class="manifest-row"><span class="lbl">Net weight</span><span class="val">480 kg</span></div>
+
+            <div class="manifest-rule thin"></div>
+
+            <div class="manifest-row"><span class="lbl">Label</span><span class="val">Rewritten · <em>EU FIC</em></span></div>
+            <div class="manifest-row"><span class="lbl">Ingredients</span><span class="val">17 reviewed · 1 substituted</span></div>
+            <div class="manifest-row"><span class="lbl">HS Code</span><span class="val">2103.90.20</span></div>
+            <div class="manifest-row"><span class="lbl">Duty</span><span class="val">0% · <em>KORUS</em></span></div>
+
+            <div class="manifest-rule"></div>
+
+            <div class="manifest-row"><span class="lbl">Status</span><span class="val"><em>Cleared · 21 IV MMXXVI</em></span></div>
+        </div>
+
+        <!-- The text -->
+        <div class="feature-text">
+            <div class="sec-label"><em>—</em><span>The case in question</span></div>
+            <h3 class="feature-h">A <em>jar</em>,<br>three<br>continents.</h3>
+            <div class="feature-foot">
+                <a href="#">Read the passage →</a>
+                <span>Cheonan ↔ Lyon</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TARIFF -->
+<section id="tariff" class="tariff">
+    <div class="sec-head">
+        <div class="sec-label"><em>iii.</em><span>The Tariff</span></div>
+        <h2>Three <em>subscriptions</em>.</h2>
+    </div>
+    <div class="tariff-grid">
+        <div class="t-card">
+            <div class="t-tier">Subscription · I</div>
+            <h3 class="t-name">Visitor</h3>
+            <div class="t-price"><span class="t-price-amt">$99</span><span class="t-price-per">/ month</span></div>
+            <ul class="t-list">
+                <li>10 product passages</li>
+                <li>2 destination markets</li>
+                <li>Monthly bulletin</li>
+            </ul>
+            <a href="#" class="t-cta">Take the passage</a>
+        </div>
+        <div class="t-card feat">
+            <div class="t-tier">Subscription · II</div>
+            <h3 class="t-name">Resident</h3>
+            <div class="t-price"><span class="t-price-amt">$299</span><span class="t-price-per">/ month</span></div>
+            <ul class="t-list">
+                <li>50 product passages</li>
+                <li>All markets</li>
+                <li>Live revisions</li>
+                <li>Quarterly counsel</li>
+            </ul>
+            <a href="#" class="t-cta">Take the passage</a>
+        </div>
+        <div class="t-card">
+            <div class="t-tier">Subscription · III</div>
+            <h3 class="t-name">Estate</h3>
+            <div class="t-price"><span class="t-price-amt">$999</span><span class="t-price-per">/ month</span></div>
+            <ul class="t-list">
+                <li>Unlimited passages</li>
+                <li>Dedicated editor</li>
+                <li>Certifier introductions</li>
+            </ul>
+            <a href="#" class="t-cta">Request audience</a>
+        </div>
+    </div>
+</section>
+
+<!-- COLOPHON -->
+<footer class="colophon">
+    <div class="col-grid">
+        <div>
+            <div class="col-mark">P<em>a</em>ssage.</div>
+            <p class="col-tag">Founded MMXXVI in Seoul.<br>Kept worldwide, in trust.</p>
+        </div>
+        <div>
+            <h4>Bureau</h4>
+            <ul>
+                <li><a href="#index">Index</a></li>
+                <li><a href="#feature">Feature</a></li>
+                <li><a href="#tariff">Tariff</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Correspondence</h4>
+            <ul>
+                <li><a href="mailto:editor@passage.kitchen">editor@passage.kitchen</a></li>
+                <li><a href="#">Press</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Atelier</h4>
+            <ul>
+                <li>Seoul · ROK</li>
+                <li>By appointment</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-bottom">
+        <span>© MMXXVI · Passage Editorial</span>
+        <span>Set in Fraunces &amp; Inter</span>
+        <span>All rights, kept</span>
+    </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
